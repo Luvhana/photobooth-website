@@ -5,6 +5,7 @@ import About from "./pages/About";
 import Faq from "./pages/Faq";
 import Home from "./components/Home";
 import LayoutCustomize from "./pages/LayoutCustomize";
+import TakePhotos from "./pages/TakePhotos";
 // import Camera from "./pages/Camera";
 // import Customize from "./pages/Customize";
 
@@ -18,6 +19,7 @@ export default function App(){
       <Route path="/layout/LayoutCustomize" element= {<LayoutCustomize/>}/>
       <Route path="/about" element={<About/>}/>
       <Route path="/faq" element={<Faq/>}/>
+      <Route path="/TakePhotos" element={<TakePhotos/>}/>
       {/* <Route path="/camera" element={<Camera/>}/>
       <Route path="/customize" element={<Customize/>}/> */}
     </Routes>

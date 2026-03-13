@@ -1,0 +1,420 @@
+/* ── Take Photos Page ───────────────────────────────────────────── */
+
+.takephotos-grid {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 28px;
+  width: 100%;
+  max-width: 1060px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 760px) {
+  .takephotos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Left column ── */
+.camera-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Filter row ── */
+.filter-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.filter-scroll::-webkit-scrollbar { display: none; }
+
+.filter-chip {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #9b8fa0;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.filter-chip:hover { background: #fce7f3; color: #e24c8b; }
+
+.filter-chip--active {
+  border-color: #e24c8b;
+  background: #fdf2f8;
+  color: #e24c8b;
+}
+
+.filter-preview {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f9d4e8 0%, #d4e8f9 100%);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* ── Camera viewport ── */
+.camera-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1a1412;
+  box-shadow: 0 12px 40px rgba(17, 12, 32, 0.2);
+}
+
+.camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror for selfie */
+  display: block;
+}
+
+.prop-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+/* Countdown overlay */
+.countdown-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  animation: countPop 0.4s ease;
+  pointer-events: none;
+  background: rgba(0,0,0,0.15);
+}
+
+.countdown-snap {
+  font-size: 5rem;
+  background: rgba(255,255,255,0.3);
+  animation: snapFlash 0.3s ease;
+}
+
+@keyframes countPop {
+  0%   { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes snapFlash {
+  0%   { background: rgba(255,255,255,0.8); }
+  100% { background: rgba(255,255,255,0.2); }
+}
+
+/* Frame counter badge */
+.frame-counter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Props section ── */
+.props-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.props-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9b8fa0;
+}
+
+.prop-preview-canvas {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background: #f8f4f6;
+}
+
+/* ── Props row ── */
+.props-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.props-scroll::-webkit-scrollbar { display: none; }
+
+.prop-chip {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: #9b8fa0;
+  padding: 6px 8px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  transition: all 0.15s ease;
+  min-width: 70px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.prop-chip:hover { background: #fce7f3; color: #e24c8b; border-color: #f9c6da; }
+
+.prop-chip--active {
+  border-color: #e24c8b;
+  background: #fdf2f8;
+  color: #e24c8b;
+  box-shadow: 0 0 0 2px #fce7f3;
+}
+
+/* ── Controls row ── */
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.timer-group {
+  display: flex;
+  gap: 6px;
+}
+
+.timer-btn {
+  all: unset;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1.5px solid #e2d9e4;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: #fff;
+  color: #332f2f;
+}
+
+.timer-btn:hover:not(:disabled) { background: #fce7f3; border-color: #f57eb0; }
+
+.timer-btn--active {
+  background: #1a1412;
+  color: #fff;
+  border-color: #1a1412;
+}
+
+.timer-btn:disabled { opacity: 0.5; cursor: default; }
+
+.shoot-btn {
+  all: unset;
+  padding: 12px 32px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: #f57eb0;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(226, 76, 139, 0.3);
+  transition: all 0.2s ease;
+  letter-spacing: 0.02em;
+}
+
+.shoot-btn:hover:not(:disabled) {
+  background: #e24c8b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(226, 76, 139, 0.38);
+}
+
+.shoot-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+.shoot-btn--done {
+  background: #1a1412;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+}
+
+.shoot-btn--done:hover {
+  background: #3d2b2b;
+}
+
+/* ── Right: Strip preview ── */
+.strip-preview-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 24px;
+}
+
+.strip-preview-outer {
+  width: 148px;
+  padding: 12px 12px 20px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+  transition: background 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.strip-preview-slot {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: rgba(255,255,255,0.4);
+  border: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.strip-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.strip-preview-empty {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(0,0,0,0.2);
+}
+
+.retake-btn {
+  all: unset;
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.retake-btn:hover:not(:disabled) { background: #e24c8b; }
+.retake-btn:disabled { opacity: 0.4; cursor: default; }
+
+.all-done-hint {
+  font-size: 0.72rem;
+  color: #9b8fa0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ── Camera Permission Gate ───────────────────────────────────────────────── */
+.permission-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 245, 250, 0.96);
+  backdrop-filter: blur(8px);
+  border-radius: inherit;
+}
+
+.permission-gate--denied {
+  background: rgba(255, 242, 242, 0.96);
+}
+
+.permission-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 32px;
+  text-align: center;
+  max-width: 280px;
+}
+
+.permission-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.permission-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin: 0;
+}
+
+.permission-desc {
+  font-size: 0.82rem;
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.permission-btn {
+  margin-top: 6px;
+  padding: 10px 28px;
+  background: linear-gradient(135deg, #f57eb0, #e24c8b);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.90rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(226, 76, 139, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.permission-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgba(226, 76, 139, 0.45);
+}
+
+.permission-btn:active {
+  transform: translateY(0);
+}
+
+.permission-btn--retry {
+  background: linear-gradient(135deg, #f0a0a0, #d94040);
+  box-shadow: 0 3px 12px rgba(217, 64, 64, 0.30);
+}
