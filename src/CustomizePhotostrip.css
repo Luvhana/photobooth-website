@@ -1,0 +1,365 @@
+/* ── CustomizePhotostrip.css ────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+.cps-root {
+  min-height: 100vh;
+  padding: 0 0 60px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Layout ── */
+.cps-layout {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 32px 0;
+  flex-wrap: wrap;
+}
+
+/* ── Strip column ── */
+.cps-strip-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The actual photostrip */
+.cps-strip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 10px;
+  border-radius: 10px;
+  width: 220px;
+  cursor: default;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.13);
+  /* overflow: hidden intentionally NOT set so stickers can overflow slightly */
+  user-select: none;
+}
+
+/* Each photo frame */
+.cps-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e8e0d4;
+  flex-shrink: 0;
+}
+
+.cps-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.cps-photo-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #b0a090;
+  font-family: 'DM Serif Display', serif;
+}
+
+/* ── Placed stickers ── */
+.cps-sticker-placed {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: center center;
+  transition: filter 0.1s;
+  z-index: 10;
+}
+
+.cps-sticker-placed:active {
+  cursor: grabbing;
+}
+
+.cps-sticker-placed img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  display: block;
+}
+
+.cps-sticker-active {
+  filter: drop-shadow(0 0 5px rgba(255,180,60,0.9));
+  z-index: 20;
+}
+
+/* Delete button on active sticker */
+.cps-sticker-delete {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ff4d4d;
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  z-index: 30;
+  padding: 0;
+  transform: rotate(0deg); /* counteract parent rotation */
+}
+
+/* ── Sticker controls bar ── */
+.cps-sticker-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid #e8ddd4;
+  border-radius: 30px;
+  padding: 6px 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 220px;
+}
+
+.cps-sticker-controls button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #e0d8d0;
+  background: #faf7f4;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4a3f35;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.cps-sticker-controls button:hover {
+  background: #f0e8e0;
+  transform: scale(1.1);
+}
+
+.cps-ctrl-label {
+  font-size: 0.68rem;
+  color: #9a8878;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0 2px;
+}
+
+.cps-ctrl-divider {
+  width: 1px;
+  height: 22px;
+  background: #e0d8d0;
+  margin: 0 4px;
+}
+
+.cps-ctrl-del {
+  font-size: 14px !important;
+}
+
+/* ── Right column ── */
+.cps-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 380px;
+  max-width: 100%;
+  height: auto;
+  overflow:visible;
+}
+
+/* Panel card */
+.cps-panel {
+  background: #fff;
+  border: 1px solid #ede5dc;
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  height: auto;
+  overflow: hidden;
+}
+
+.cps-panel-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  color: #2a2018;
+  margin: 0 0 6px;
+  font-weight: 400;
+}
+
+.cps-panel-hint {
+  font-size: 0.82rem;
+  color: #8a7a6a;
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+
+/* Sticker grid */
+.cps-sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.cps-sticker-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  background: #faf7f4;
+  border: 1.5px solid #ede5dc;
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+  text-align: left;
+}
+
+.cps-sticker-btn:hover {
+  background: #f5ede4;
+  border-color: #d4b8a0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.cps-sticker-btn:active {
+  transform: scale(0.96);
+}
+
+.cps-sticker-btn img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cps-sticker-btn span {
+  font-size: 0.78rem;
+  color: #4a3f35;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Action buttons ── */
+.cps-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cps-action-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: transform 0.12s, box-shadow 0.15s, opacity 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cps-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.cps-action-btn:active {
+  transform: scale(0.97);
+}
+
+.cps-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.cps-action-download {
+  background: linear-gradient(135deg, #3d2c20, #6b4530);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(61,44,32,0.28);
+}
+
+.cps-action-share {
+  background: linear-gradient(135deg, #d06080, #e8a0b0);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(208,96,128,0.28);
+}
+
+.cps-action-print {
+  background: #faf7f4;
+  color: #4a3f35;
+  border: 1.5px solid #ede5dc;
+  box-shadow: none;
+}
+
+.cps-action-print:hover {
+  background: #f0e8e0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+}
+
+/* ── Print styles ── */
+@media print {
+  .cps-right-col,
+  .progress-container,
+  .layout-text,
+  .cps-sticker-controls,
+  .cps-sticker-delete {
+    display: none !important;
+  }
+
+  .cps-layout {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .cps-strip {
+    box-shadow: none;
+    border: none;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .cps-layout {
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 16px 0;
+  }
+
+  .cps-right-col {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .cps-strip {
+    width: 190px;
+  }
+
+  .cps-sticker-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

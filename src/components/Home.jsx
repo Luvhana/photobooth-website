@@ -1,6 +1,7 @@
 import Startbutton from "./Startbutton"
 import photobooth from "../assets/photobooth.png"
 import photobooth1 from "../assets/photobooth1.png"
+
 export default function Homecontent(){
     return(
         <div className="content">

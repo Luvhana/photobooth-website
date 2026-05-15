@@ -858,9 +858,7 @@ export default function TakePhotos() {
         <div className="line" />
         <div className="step active">Take Photos & Preview</div>
         <div className="line" />
-        <div className="step">Customize</div>
-        <div className="line" />
-        <div className="step">Download &amp; Share</div>
+        <div className="step">Customize, Download &amp; Share</div>
       </div>
 
       <p className="layout-text">Strike a pose! ✦ </p>
